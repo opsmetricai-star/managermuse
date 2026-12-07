@@ -1,0 +1,16 @@
+import { Flame, Award, Feather, Swords, Lightbulb, Brush, Eye, ShieldCheck, Scale, type LucideIcon } from "lucide-react";
+import { Head, Oval } from "@/components/site/blocks";
+export const metadata = { title: "About" };
+
+const VALUES: [LucideIcon, string, string, string][] = [[Flame, "#ff8a00", "Say what is true", "Be direct and kind. Close the gap between what you think and what you say."], [Award, "#ec2fa0", "Play to win together", "Do your part, trust others to do theirs and enjoy the result as a team."], [Feather, "#c84bff", "Move quickly, stay humble", "Act before you are certain, ask for advice and change course when wrong."], [Swords, "#00bdff", "Stand up for users", "Listen closely and argue for the people who rely on the product."], [Lightbulb, "#2fd6c3", "Invent with purpose", "Build new things when they make a real difference, not for show."], [Brush, "#85c902", "Own the gaps", "Notice what is missing, say what you will do, then do it."]];
+const PRINCIPLES: [LucideIcon, string][] = [[Eye, "Visible reasoning"], [ShieldCheck, "Private by design"], [Scale, "People decide"]];
+
+export default function Page() {
+  return (<>
+    <div className="py-14 md:py-20"><Head title={<span className="text-[1.1em]">AI infrastructure for people decisions</span>}><p>ManagerMuse gives organizations one AI platform to recruit, interview and develop talent.</p></Head></div>
+    <Oval bg="linear-gradient(160deg,#00bdff,#0072ad)" className="text-white"><div className="narrow space-y-4 text-center"><h2>Our story</h2><p>ManagerMuse starts from a plain belief: the words people write about work shape who gets a chance.</p><p>A job post decides who applies. An interview note decides who advances. A review decides who grows.</p><p>Those moments are usually rushed, improvised and handled alone.</p><p>So we are building the platform where that writing is analyzed, structured and held to one standard.</p><p className="font-bold">That is why ManagerMuse exists.</p><p>Recruit with precision, interview with discipline and manage performance on evidence.</p></div></Oval>
+    <section className="pb-16"><Head title="What stands behind the product" /><div className="mt-10 flex flex-wrap justify-center gap-14 px-5 font-display text-2xl font-bold">{PRINCIPLES.map(([I, t]) => <span key={t} className="flex items-center gap-3"><I />{t}</span>)}</div></section>
+    <Oval bg="linear-gradient(160deg,#3b3b3b,#272526)" className="text-white"><Head title="How we work" /><div className="mx-auto mt-10 grid max-w-[620px] gap-14 px-5 sm:grid-cols-2">{VALUES.map(([I, c, t, d]) => <div key={t} className="text-center"><I size={52} color={c} className="mx-auto mb-4" /><h3 className="mb-3">{t}</h3><p>{d}</p></div>)}</div></Oval>
+    <Oval bg="linear-gradient(120deg,#079ec4,#1dbaa5)" className="text-white"><div className="narrow text-center"><h2>How we <em>don’t</em> work</h2><p className="my-5">Naming the habits we avoid is as useful as naming the ones we want.</p>{["We don’t sit on unpopular opinions.", "We don’t apologize for aiming high.", "We don’t wait for perfect consensus.", "We don’t chase ideas that help no user.", "We don’t polish things nobody needs.", "We don’t assume someone else will step in."].map((x) => <p key={x}>{x}</p>)}</div></Oval>
+  </>);
+}
