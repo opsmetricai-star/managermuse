@@ -38,21 +38,25 @@ ${input.replaceAll("</input>", "")}
 </input>` }] }],
     generationConfig: { responseMimeType: "application/json", responseJsonSchema: z.toJSONSchema(schema), temperature: 0.5 },
   });
-  // Overload (503) is usually brief: retry once, then try the lighter model.
-  const models = [model, model, "gemini-flash-lite-latest"];
-  let res!: Response;
-  try {
-    for (let i = 0; i < models.length; i++) {
+  // A slow or overloaded first attempt falls back to the lighter model. Total stays under the 60s route limit.
+  const models = [model, "gemini-flash-lite-latest", "gemini-flash-lite-latest"];
+  const deadline = Date.now() + 55_000;
+  let res: Response | undefined;
+  for (let i = 0; i < models.length && deadline - Date.now() > 5_000; i++) {
+    try {
       res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(models[i])}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": key },
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(Math.min(22_000, deadline - Date.now())),
         body,
       });
-      if (res.status !== 503 || i === models.length - 1) break;
-      await new Promise((r) => setTimeout(r, 1500));
+      if (res.status !== 503) break;
+    } catch (e) {
+      const err = e as Error & { cause?: { code?: string } };
+      console.error("Gemini request failed", models[i], err.name, err.cause?.code);
     }
-  } catch { throw new AIError("The AI service did not respond. Please try again."); }
+  }
+  if (!res) throw new AIError("The AI service did not respond. Please try again.");
   if (!res.ok) {
     console.error("Gemini error", res.status, (await res.text()).slice(0, 500));
     throw new AIError(res.status === 429 ? "The AI service is busy. Please try again shortly." : "The AI request failed. Please try again.");

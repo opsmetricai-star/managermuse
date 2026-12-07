@@ -45,7 +45,8 @@ Logo strips use fictional wordmarks; quotes and case studies are labelled illust
 Removed: demo request and events pages, webinars, case studies, customer logo walls, testimonials, integration lists, placeholder leadership profiles and careers. Public buttons are Sign up / Create account / Sign in only. The section order in the inventory above is therefore no longer exact.
 
 ## Open
-- [ ] Run the migration on the Supabase project, then test sign up, confirmation, login, logout and every app screen
+- [x] Migration run; confirmation link, login, logout, app screens, uploads and AI actions tested locally against the live Supabase project
+- [ ] Public sign-up form with a real inbox; custom SMTP
 - [ ] Deploy, set the Supabase Site URL and redirect URLs, test emailed links
 - [ ] Stripe webhook secret and end-to-end payment test
 - [ ] Approved logo, support email, legal review

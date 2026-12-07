@@ -76,8 +76,8 @@ Trial: 14 days, 20 AI actions, 3 seats. Language checks are rule-based and unlim
 | Public pages (desktop, tablet, mobile) | Built; rendered locally at 1366, 768 and 390 px with no horizontal overflow or broken internal links |
 | Language scoring, payment event rules, redirect safety | Covered by unit tests |
 | Database schema and row level security | Tested against PGlite with stubbed `auth`/`storage`, not a real Supabase project |
-| Sign-up, login, recovery, app screens, storage uploads | Implemented; **not yet exercised against a real Supabase project** |
-| Gemini features | Implemented; **never called with a real key** |
+| Sign-up, login, recovery, app screens, storage uploads | Implemented; tested locally against a Supabase project, except real email delivery |
+| Gemini features | Implemented; draft, interview guide and summary tested with a real key |
 | Stripe webhook | Implemented; **not tested against Stripe** |
 | Native HR/ATS integrations, audio recording or transcription | Not implemented |
 | Contact channel | None on the site yet. Supply a support email before launch |
